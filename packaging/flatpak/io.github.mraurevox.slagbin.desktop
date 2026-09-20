@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Slagbin
+Comment=Clean Steam shader and Proton caches
+Exec=mraurevox-slagbin
+Icon=io.github.mraurevox.slagbin
+Terminal=false
+Type=Application
+Categories=Utility;Game;
+StartupNotify=true

@@ -1,0 +1,41 @@
+{
+  "app-id": "io.github.mraurevox.slagbin",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "49",
+  "sdk": "org.gnome.Sdk",
+  "command": "mraurevox-slagbin",
+  "finish-args": [
+    "--share=ipc",
+    "--share=network",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--device=dri",
+    "--filesystem=home",
+    "--filesystem=xdg-config/Mr-Aurevo-X:create",
+    "--filesystem=xdg-data/Steam:ro",
+    "--filesystem=/run/media:ro",
+    "--filesystem=/mnt:ro",
+    "--filesystem=/media:ro",
+    "--talk-name=org.freedesktop.Flatpak"
+  ],
+  "modules": [
+    {
+      "name": "slagbin",
+      "buildsystem": "simple",
+      "build-commands": [
+        "find . -type d -name __pycache__ -prune -exec rm -rf {} +",
+        "install -d ${FLATPAK_DEST}/share/slagbin ${FLATPAK_DEST}/share/suite_common",
+        "cp -a main.py VERSION core ui ui_kit ${FLATPAK_DEST}/share/slagbin/",
+        "cp -a suite_common/. ${FLATPAK_DEST}/share/suite_common/",
+        "install -Dm755 packaging/flatpak/mraurevox-slagbin.in ${FLATPAK_DEST}/bin/mraurevox-slagbin",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.slagbin.desktop ${FLATPAK_DEST}/share/applications/io.github.mraurevox.slagbin.desktop",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.slagbin.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.mraurevox.slagbin.metainfo.xml",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.slagbin.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.mraurevox.slagbin.png"
+      ],
+      "sources": [
+        { "type": "dir", "path": "." },
+        { "type": "dir", "path": "../../infra/suite_common", "dest": "suite_common" }
+      ]
+    }
+  ]
+}

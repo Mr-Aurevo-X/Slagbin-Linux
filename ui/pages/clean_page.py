@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+from __future__ import annotations
+
+import threading
+from pathlib import Path
+
+from gi.repository import Adw, GLib, Gtk
+
+from core import i18n
+from core.cache_cleaner import delete_cache, list_cache_entries
+from suite_common.steam_library import format_bytes
+
+
+class CleanPage(Gtk.Box):
+    def __init__(self, window: Adw.ApplicationWindow) -> None:
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        self._window = window
+        self.set_margin_top(16)
+        self.set_margin_bottom(16)
+        self.set_margin_start(16)
+        self.set_margin_end(16)
+
+        intro = Gtk.Label(label=i18n.t("clean_intro"))
+        intro.set_wrap(True)
+        intro.set_xalign(0)
+        self.append(intro)
+
+        toolbar = Gtk.Box(spacing=12)
+        scan_btn = Gtk.Button(label=i18n.t("scan"))
+        scan_btn.connect("clicked", self._scan)
+        toolbar.append(scan_btn)
+        self.append(toolbar)
+
+        self._list = Gtk.ListBox()
+        self._list.add_css_class("boxed-list")
+        self._list.set_selection_mode(Gtk.SelectionMode.NONE)
+        scrolled = Gtk.ScrolledWindow()
+        scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scrolled.set_vexpand(True)
+        scrolled.set_child(self._list)
+        self.append(scrolled)
+
+        self._status = Gtk.Label(label=i18n.t("clean_hint"))
+        self._status.set_wrap(True)
+        self._status.set_xalign(0)
+        self._status.add_css_class("dim-label")
+        self.append(self._status)
+
+    def _scan(self, _btn: Gtk.Button) -> None:
+        while child := self._list.get_first_child():
+            self._list.remove(child)
+        entries = list_cache_entries()
+        if not entries:
+            self._status.set_text(i18n.t("no_caches"))
+            return
+        total = sum(size for _, _, size in entries)
+        self._status.set_text(i18n.t("found_total", count=len(entries), size=format_bytes(total)))
+        for label, path, size in entries:
+            row = Adw.ActionRow(title=label, subtitle=f"{format_bytes(size)} — {path}")
+            btn = Gtk.Button(label=i18n.t("delete"))
+            btn.add_css_class("destructive-action")
+            btn.connect("clicked", self._delete, path)
+            row.add_suffix(btn)
+            row.set_activatable(False)
+            self._list.append(row)
+
+    def _delete(self, _btn: Gtk.Button, path: Path) -> None:
+        def work() -> str | None:
+            try:
+                delete_cache(path)
+                return None
+            except Exception as exc:  # noqa: BLE001
+                return str(exc)
+
+        def done(error: str | None) -> None:
+            if error:
+                self._status.set_text(i18n.t("error", message=error))
+            else:
+                self._status.set_text(i18n.t("deleted", path=str(path)))
+            self._scan(_btn)
+
+        def thread_main() -> None:
+            err = work()
+            GLib.idle_add(done, err)
+
+        threading.Thread(target=thread_main, daemon=True).start()

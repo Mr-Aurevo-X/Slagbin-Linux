@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PYTHONPATH="/app/share/slagbin:/app/share${PYTHONPATH:+:$PYTHONPATH}"
+cd /app/share/slagbin
+exec python3 /app/share/slagbin/main.py "$@"
