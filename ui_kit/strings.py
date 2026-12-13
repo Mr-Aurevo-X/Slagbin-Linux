@@ -31,6 +31,14 @@ _STRINGS: dict[str, dict[str, str]] = {
         "fr": "Commandes (copier-coller dans un terminal)",
         "en": "Commands (copy-paste into a terminal)",
     },
+    "update_auto_check": {
+        "fr": "Vérifier les mises à jour au démarrage",
+        "en": "Check for updates on startup",
+    },
+    "update_auto_check_sub": {
+        "fr": "Désactivé par défaut. Une requête anonyme vers api.github.com (dépôt public des releases) ; rien d’autre n’est envoyé.",
+        "en": "Off by default. One anonymous request to api.github.com (public releases repo); nothing else is sent.",
+    },
     "update_manual_hint": {
         "fr": "Pas d’installation automatique — copier les commandes dans un terminal.",
         "en": "No automatic install — copy commands into a terminal.",

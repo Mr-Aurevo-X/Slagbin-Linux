@@ -60,7 +60,17 @@ def present(
         title=t("update_manual_hint", code),
         subtitle="",
     )
+    auto_switch = Gtk.Switch()
+    auto_switch.set_active(settings.get("check_updates_on_start") is True)
+    auto_switch.set_valign(Gtk.Align.CENTER)
+    auto_row = Adw.ActionRow(
+        title=t("update_auto_check", code),
+        subtitle=t("update_auto_check_sub", code),
+    )
+    auto_row.add_suffix(auto_switch)
+    auto_row.set_activatable_widget(auto_switch)
     info.add(ver_row)
+    info.add(auto_row)
     info.add(hint_row)
     page.add(info)
 
@@ -143,6 +153,7 @@ def present(
 
         apply_theme(config_app_id=app_id, preset_id=preset)
         updated = dict(settings)
+        updated["check_updates_on_start"] = bool(auto_switch.get_active())
         if on_save is not None:
             on_save(updated)
         win.close()
