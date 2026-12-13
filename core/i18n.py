@@ -28,6 +28,10 @@ _STRINGS: dict[str, dict[str, str]] = {
     },
     "deleted": {"fr": "Supprimé : {path}", "en": "Deleted: {path}"},
     "error": {"fr": "Erreur : {message}", "en": "Error: {message}"},
+    "write_denied": {
+        "fr": "Rien n'a été supprimé : Slagbin n'a pas le droit d'écrire dans {path}. Le Flatpak autorise l'écriture dans les dossiers Steam (~/.local/share/Steam, ~/.steam, Steam Flatpak) et /run/media ; /mnt et /media restent en lecture seule. Vérifiez aussi que le disque est monté en écriture.",
+        "en": "Nothing was deleted: Slagbin may not write to {path}. The Flatpak can write to the Steam folders (~/.local/share/Steam, ~/.steam, Flatpak Steam) and /run/media; /mnt and /media stay read-only. Also check that the drive is mounted read-write.",
+    },
     "cancel": {"fr": "Annuler", "en": "Cancel"},
     "confirm_delete_title": {"fr": "Supprimer ce cache ?", "en": "Delete this cache?"},
     "confirm_delete_body": {

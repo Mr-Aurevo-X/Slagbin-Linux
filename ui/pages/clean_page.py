@@ -7,7 +7,7 @@ from pathlib import Path
 from gi.repository import Adw, GLib, Gtk
 
 from core import i18n
-from core.cache_cleaner import delete_cache, list_cache_entries
+from core.cache_cleaner import delete_cache, describe_error, list_cache_entries
 from suite_common.compat import confirm_destructive
 from suite_common.steam_library import format_bytes
 
@@ -81,11 +81,11 @@ class CleanPage(Gtk.Box):
                 delete_cache(path)
                 return None
             except Exception as exc:  # noqa: BLE001
-                return str(exc)
+                return describe_error(exc)
 
         def done(error: str | None) -> None:
             if error:
-                self._status.set_text(i18n.t("error", message=error))
+                self._status.set_text(error)
             else:
                 self._status.set_text(i18n.t("deleted", path=str(path)))
             self._scan(_btn)

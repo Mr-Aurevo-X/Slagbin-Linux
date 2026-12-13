@@ -13,10 +13,21 @@ from suite_common.steam_library import (
     iter_steamapps_dirs,
     shader_cache_dirs,
 )
+from suite_common.write_access import check_deletable
 
 
 class UnsafeDeletionError(ValueError):
     """Raised when a path is not a cache/orphan folder Slagbin is allowed to delete."""
+
+
+def describe_error(exc: BaseException) -> str:
+    """User-facing text for a failed deletion (clear wording when writing is refused)."""
+    from core import i18n
+    from suite_common.write_access import denied_path, is_write_denied
+
+    if is_write_denied(exc):
+        return i18n.t("write_denied", path=denied_path(exc))
+    return i18n.t("error", message=str(exc))
 
 
 def list_cache_entries() -> list[tuple[str, Path, int]]:
@@ -57,6 +68,7 @@ def delete_cache(path: Path, steamapps_dirs: Iterable[Path] | None = None) -> No
     kind = classify(path, steamapps_dirs)
     if kind not in {"shader", "compat_shader"}:
         raise UnsafeDeletionError(f"Refused: not a Steam shader cache folder: {path}")
+    check_deletable(path)  # read-only mount → clear error, nothing half-deleted
     shutil.rmtree(path)
 
 
@@ -77,4 +89,5 @@ def delete_orphan(
     known = installed if installed is not None else installed_app_ids()
     if app_id in known:
         raise UnsafeDeletionError(f"Refused: AppID {app_id} is still installed")
+    check_deletable(path)
     shutil.rmtree(path)

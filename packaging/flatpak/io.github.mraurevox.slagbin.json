@@ -12,8 +12,11 @@
     "--device=dri",
     "--filesystem=home",
     "--filesystem=xdg-config/Mr-Aurevo-X:create",
-    "--filesystem=xdg-data/Steam:ro",
-    "--filesystem=/run/media:ro",
+    "--filesystem=xdg-data/Steam",
+    "--filesystem=~/.steam",
+    "--filesystem=~/.var/app/com.valvesoftware.Steam/data/Steam",
+    "--filesystem=~/.var/app/com.valvesoftware.Steam/.local/share/Steam",
+    "--filesystem=/run/media",
     "--filesystem=/mnt:ro",
     "--filesystem=/media:ro"
   ],
