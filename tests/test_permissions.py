@@ -150,3 +150,34 @@ def test_delete_runs_only_after_confirm(module: str, cls: str, monkeypatch: pyte
     assert len(asked) == 1 and deleted == []  # dialog shown, nothing deleted yet
     asked[0][4]()  # user clicks "Delete"
     assert deleted == [Path("/x/steamapps/shadercache/570")]
+
+
+MOUNTINFO = """\
+1 0 0:30 / / rw,nosuid - tmpfs tmpfs rw,uid=1000
+2 1 0:40 /home /home/u rw - btrfs /dev/sda2 rw
+3 2 0:41 / /home/u/.var/app rw - tmpfs tmpfs rw
+4 3 0:40 /home/.var/app/x /home/u/.var/app/x rw - btrfs /dev/sda2 rw
+5 1 0:42 / /run/media/u/My\\040Disk rw - ntfs3 /dev/sdb1 rw
+"""
+
+
+def test_mount_type_lookup() -> None:
+    from suite_common.write_access import _fs_type
+
+    assert _fs_type(Path("/media/nothing"), MOUNTINFO) == "tmpfs"
+    assert _fs_type(Path("/home/u/.local/share/Steam"), MOUNTINFO) == "btrfs"
+    assert _fs_type(Path("/home/u/.var/app/other"), MOUNTINFO) == "tmpfs"
+    assert _fs_type(Path("/home/u/.var/app/x/data"), MOUNTINFO) == "btrfs"
+    assert _fs_type(Path("/run/media/u/My Disk/Saves"), MOUNTINFO) == "ntfs3"
+
+
+def test_sandbox_tmpfs_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A folder the manifest does not expose lands on the sandbox tmpfs: writes would vanish."""
+    from suite_common import write_access
+
+    monkeypatch.setattr(write_access, "_in_sandbox", lambda: True)
+    monkeypatch.setattr(write_access, "_fs_type", lambda p, m=None: "tmpfs")
+    with pytest.raises(WriteDeniedError):
+        check_writable(tmp_path / "not-exposed")
+    monkeypatch.setattr(write_access, "_fs_type", lambda p, m=None: "btrfs")
+    check_writable(tmp_path / "exposed")
