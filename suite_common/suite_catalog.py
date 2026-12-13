@@ -21,16 +21,13 @@ class SuiteApp:
 # catalog falls back to this list. tests/test_suite_catalog.py keeps it in sync
 # with the apps/*/io.github.mraurevox.*.json manifests.
 BUNDLED_CATALOG: tuple[tuple[str, str, str], ...] = (
-    ("io.github.mraurevox.deckweave", "deckweave", "Deckweave"),
     ("io.github.mraurevox.diskloom", "diskloom", "Diskloom"),
     ("io.github.mraurevox.forge", "forge", "Forge"),
-    ("io.github.mraurevox.modloom", "modloom", "Modloom"),
     ("io.github.mraurevox.patchroll", "patchroll", "Patchroll"),
     ("io.github.mraurevox.primer", "primer", "Primer"),
     ("io.github.mraurevox.relay", "relay", "Relay"),
     ("io.github.mraurevox.runspill", "runspill", "Runspill"),
     ("io.github.mraurevox.slagbin", "slagbin", "Slagbin"),
-    ("io.github.mraurevox.snaproll", "snaproll", "Snaproll"),
     ("io.github.mraurevox.vault", "vault", "Vault"),
 )
 

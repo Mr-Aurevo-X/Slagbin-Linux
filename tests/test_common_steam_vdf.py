@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""localconfig.vdf read/write used by Primer (launch options) and Deckweave (playtime)."""
+"""localconfig.vdf read/write used by Primer (launch options)."""
 
 from __future__ import annotations
 
