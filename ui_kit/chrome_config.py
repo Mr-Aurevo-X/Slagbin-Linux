@@ -4,7 +4,7 @@ from pathlib import Path
 from ui_kit.donation_urls import DONATE_DISCORD
 
 APP_NAME = "Slagbin"
-APP_VERSION = "1.1.1"
+APP_VERSION = "1.2.0"
 CONFIG_APP_ID = "linux-flatpak-slagbin"
 UI_LANGUAGE = "fr"
 
