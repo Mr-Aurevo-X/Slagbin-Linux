@@ -12,6 +12,7 @@
   <url type="bugtracker">https://github.com/Mr-Aurevo-X/Slagbin-Linux/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.2.1" date="2026-12-13"/>
     <release version="1.2.0" date="2026-12-13"/>
     <release version="1.1.1" date="2026-12-13"/>
   </releases>

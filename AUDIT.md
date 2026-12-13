@@ -29,4 +29,18 @@ Dépôt autonome tiré de `apps/slagbin` du monorepo `linux-flatpak-suite` (bran
 - Orphelins : les prefixes des **jeux non-Steam** (AppID ≥ 2³¹ : Heroic, Lutris, émulateurs…) et le prefix `0` étaient proposés à la suppression → exclus ; avertissement si une bibliothèque configurée n'est pas montée.
 - Aucune confirmation avant suppression → dialogue explicite (taille, chemin, saves locales pour les orphelins).
 
-**Reste** : dans le Flatpak, les dossiers Steam sont montés `:ro` → la suppression échoue (Le manifest monte `xdg-data/Steam:ro` et `/run/media:ro` : vérifié dans le sandbox, ces dossiers sont en lecture seule. Passer ces montages en écriture élargit le sandbox ; non modifié, décision produit à prendre).
+## 1.2.1 — accès en écriture (décision de l'utilisateur, 2026-12-13)
+
+- Manifest : `xdg-data/Steam`, `~/.steam`, `~/.var/app/com.valvesoftware.Steam/data/Steam`,
+  `~/.var/app/com.valvesoftware.Steam/.local/share/Steam` et `/run/media` passent en écriture (plus `:ro`).
+  `/mnt` et `/media` restent `:ro`. Pas de `host` ajouté ; `home` était déjà présent (inchangé).
+- Avant `rmtree`, le dossier et son parent doivent être inscriptibles (`suite_common/write_access.py`) :
+  un chemin refusé donne un message clair (« Rien n'a été supprimé : Slagbin n'a pas le droit d'écrire dans … »)
+  et rien n'est supprimé à moitié. Dans le sandbox, un chemin non exposé qui tombe sur le tmpfs du sandbox
+  (`/`, `~/.var/app`) est refusé aussi (trouvé au test réel : `/media` absent de l'hôte passait la vérification).
+- Confirmation avant chaque suppression : déjà présente (caches et orphelins), désormais couverte par des tests
+  (le bouton n'ouvre que le dialogue ; la suppression ne part que du bouton « Supprimer » du dialogue).
+- **Test réel** dans le Flatpak installé : dossiers de test `steamapps/common/_claude_test_slagbin/` dans
+  `~/.local/share/Steam` et dans la bibliothèque `/run/media/mraurevox/Linux/SteamLibrary` ; `delete_cache`
+  supprime le faux cache dans les deux ; `/mnt` et `/media` → message clair. Dossiers de test supprimés ensuite ;
+  aucun vrai fichier Steam touché.

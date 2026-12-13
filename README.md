@@ -26,6 +26,22 @@ flatpak run io.github.mraurevox.slagbin
 ```
 
 
+## Permissions
+
+The Flatpak asks for:
+
+| Access | Why |
+| --- | --- |
+| Home folder (`home`) | Find Steam folders. |
+| `~/.config/Mr-Aurevo-X` | Settings. |
+| **Write** to `~/.local/share/Steam`, `~/.steam`, Flatpak Steam data (`~/.var/app/com.valvesoftware.Steam/data/Steam` and `.local/share/Steam`) | Delete shader caches and orphan Proton prefixes. |
+| **Write** to `/run/media` | Steam libraries and save folders on external drives. |
+| Read-only `/mnt`, `/media` | Libraries mounted there are listed but not changed. |
+| Network | Only the opt-in update check (see Privacy). |
+
+Slagbin deletes shader caches and orphan Proton prefixes inside Steam libraries, so it needs write access to them. Each deletion asks for confirmation first, and only `steamapps/shadercache/<AppID>`, `steamapps/compatdata/<AppID>/shadercache` and orphan `steamapps/compatdata/<AppID>` folders are accepted. If a folder is not writable (`/mnt`, `/media`, a read-only drive), the app says so before touching anything.
+No `host` access.
+
 ## Build from source
 
 You need `flatpak`, `flatpak-builder`, the GNOME 51 SDK and Python 3.11+ (for the tests).
