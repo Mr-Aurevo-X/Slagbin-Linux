@@ -5,9 +5,11 @@
   <summary>Gaming cache cleaner</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
-  <description><p>Clean Steam shader and Proton caches. Private Mr-Aurevo-X build with Uni-UI.</p><p>Update check is manual (or opt-in at startup, off by default): one anonymous request to api.github.com for the public releases list. No telemetry.</p></description>
+  <description><p>Clean Steam shader and Proton caches. Private Mr-Aurevo-X build with Uni-UI.</p><p>Update check is manual (or opt-in at startup, off by default): one anonymous request to api.github.com for the releases list of Mr-Aurevo-X/Slagbin-Linux. No telemetry.</p></description>
   <launchable type="desktop-id">io.github.mraurevox.slagbin.desktop</launchable>
   <developer_name>Mr-Aurevo-X</developer_name>
+  <url type="homepage">https://github.com/Mr-Aurevo-X/Slagbin-Linux</url>
+  <url type="bugtracker">https://github.com/Mr-Aurevo-X/Slagbin-Linux/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
     <release version="1.1.1" date="2026-12-13"/>

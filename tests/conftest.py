@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Run with: python3 -m pytest apps/<app>/tests (one app per pytest process: every app has a `core` package)."""
+"""Run with: ./scripts/run-tests.sh (or python3 -m pytest tests)."""
 
 from __future__ import annotations
 
@@ -9,10 +9,8 @@ from pathlib import Path
 import pytest
 
 APP_DIR = Path(__file__).resolve().parents[1]
-INFRA = APP_DIR.parents[1] / "infra"
-for entry in (str(APP_DIR), str(INFRA)):
-    if entry not in sys.path:
-        sys.path.insert(0, entry)
+if str(APP_DIR) not in sys.path:
+    sys.path.insert(0, str(APP_DIR))
 
 
 @pytest.fixture(autouse=True)

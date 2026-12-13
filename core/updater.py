@@ -10,6 +10,7 @@ _CFG = base.ReleaseConfig(
     version_file=Path(__file__).resolve().parents[1] / "VERSION",
     installed_version_path=Path("/app/share/slagbin/VERSION"),
     user_agent="Slagbin",
+    release_repo="Mr-Aurevo-X/Slagbin-Linux",
 )
 
 

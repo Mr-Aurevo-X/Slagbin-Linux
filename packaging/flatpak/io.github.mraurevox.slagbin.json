@@ -32,8 +32,17 @@
         "install -Dm644 packaging/flatpak/io.github.mraurevox.slagbin.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.mraurevox.slagbin.png"
       ],
       "sources": [
-        { "type": "dir", "path": "." },
-        { "type": "dir", "path": "../../infra/suite_common", "dest": "suite_common" }
+        {
+          "type": "dir",
+          "path": "../..",
+          "skip": [
+            "dist",
+            ".git",
+            ".flatpak-builder",
+            "tests",
+            ".pytest_cache"
+          ]
+        }
       ]
     }
   ]

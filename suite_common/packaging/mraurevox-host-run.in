@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Run a command on the host from inside a Flatpak sandbox (fixed working directory).
+set -euo pipefail
+exec /usr/bin/flatpak-spawn --host --directory=/ "$@"
