@@ -9,7 +9,7 @@ as section 7(e) of the GPL allows, it declines to grant rights to these marks.
 - the name **Mr-Aurevo-X**;
 - the app name **Slagbin** and the names of the other official Mr-Aurevo-X apps;
 - the application IDs `io.github.mraurevox.*`;
-- the official app icon (`packaging/flatpak/io.github.mraurevox.slagbin.png`).
+- the official app icon (`packaging/flatpak/io.github.mraurevox.slagbin.svg` and its PNG exports).
 
 ## Modified versions (forks)
 
