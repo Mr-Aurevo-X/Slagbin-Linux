@@ -28,6 +28,21 @@ _STRINGS: dict[str, dict[str, str]] = {
     },
     "deleted": {"fr": "Supprimé : {path}", "en": "Deleted: {path}"},
     "error": {"fr": "Erreur : {message}", "en": "Error: {message}"},
+    "cancel": {"fr": "Annuler", "en": "Cancel"},
+    "confirm_delete_title": {"fr": "Supprimer ce cache ?", "en": "Delete this cache?"},
+    "confirm_delete_body": {
+        "fr": "{path}\n\n{size} seront supprimés définitivement. Steam recompilera les shaders au prochain lancement du jeu.",
+        "en": "{path}\n\n{size} will be permanently deleted. Steam rebuilds shaders on the next game launch.",
+    },
+    "confirm_orphan_title": {"fr": "Supprimer ce préfixe Proton ?", "en": "Delete this Proton prefix?"},
+    "confirm_orphan_body": {
+        "fr": "{path}\n\n{size} seront supprimés définitivement, y compris les sauvegardes locales (non Steam Cloud) que ce jeu aurait laissées dans le préfixe. Action irréversible.",
+        "en": "{path}\n\n{size} will be permanently deleted, including any local (non Steam Cloud) saves the game left in the prefix. This cannot be undone.",
+    },
+    "orphans_unmounted": {
+        "fr": "Attention : bibliothèque(s) Steam non montée(s) ({count}). Les jeux qui y sont installés apparaissent comme orphelins — montez-les avant de supprimer.",
+        "en": "Warning: {count} Steam library(ies) not mounted. Games installed there show up as orphans — mount them before deleting.",
+    },
 }
 
 

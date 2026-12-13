@@ -7,8 +7,9 @@ from pathlib import Path
 from gi.repository import Adw, GLib, Gtk
 
 from core import i18n
-from core.cache_cleaner import delete_cache
-from suite_common.steam_library import format_bytes, list_orphan_compatdata
+from core.cache_cleaner import delete_orphan
+from suite_common.compat import confirm_destructive
+from suite_common.steam_library import discover_steam, format_bytes, list_orphan_compatdata
 
 
 class OrphansPage(Gtk.Box):
@@ -48,20 +49,35 @@ class OrphansPage(Gtk.Box):
             self._status.set_text(i18n.t("no_orphans"))
             return
         total = sum(size for _, _, size in entries)
-        self._status.set_text(i18n.t("found_total", count=len(entries), size=format_bytes(total)))
+        status = i18n.t("found_total", count=len(entries), size=format_bytes(total))
+        discovery = discover_steam()
+        unmounted = set(discovery.configured_libraries) - set(discovery.accessible_libraries)
+        if unmounted:
+            status += "\n" + i18n.t("orphans_unmounted", count=len(unmounted))
+        self._status.set_text(status)
         for label, path, size in entries:
             row = Adw.ActionRow(title=label, subtitle=f"{format_bytes(size)} — {path}")
             btn = Gtk.Button(label=i18n.t("delete"))
             btn.add_css_class("destructive-action")
-            btn.connect("clicked", self._delete, path)
+            btn.connect("clicked", self._confirm_delete, path, size)
             row.add_suffix(btn)
             row.set_activatable(False)
             self._list.append(row)
 
+    def _confirm_delete(self, btn: Gtk.Button, path: Path, size: int) -> None:
+        confirm_destructive(
+            self._window,
+            i18n.t("confirm_orphan_title"),
+            i18n.t("confirm_orphan_body", path=str(path), size=format_bytes(size)),
+            i18n.t("delete"),
+            lambda: self._delete(btn, path),
+            cancel_label=i18n.t("cancel"),
+        )
+
     def _delete(self, _btn: Gtk.Button, path: Path) -> None:
         def work() -> str | None:
             try:
-                delete_cache(path)
+                delete_orphan(path)
                 return None
             except Exception as exc:  # noqa: BLE001
                 return str(exc)
