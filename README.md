@@ -1,5 +1,7 @@
 # Slagbin
 
+> **Beta** — this app is still in beta: expect bugs and changes. Please report issues.
+
 Free space by cleaning Steam shader caches and leftover Proton prefixes.
 
 [![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/Slagbin-Linux?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/Slagbin-Linux/releases)
