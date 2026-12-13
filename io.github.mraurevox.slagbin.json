@@ -15,8 +15,7 @@
     "--filesystem=xdg-data/Steam:ro",
     "--filesystem=/run/media:ro",
     "--filesystem=/mnt:ro",
-    "--filesystem=/media:ro",
-    "--talk-name=org.freedesktop.Flatpak"
+    "--filesystem=/media:ro"
   ],
   "modules": [
     {
