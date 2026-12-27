@@ -29,7 +29,6 @@ flatpak install --user -y ./io.github.mraurevox.slagbin.flatpak
 flatpak run io.github.mraurevox.slagbin
 ```
 
-
 ## Permissions
 
 The Flatpak asks for:
@@ -88,12 +87,17 @@ Please report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
 
 Issues are welcome (bugs, ideas); pull requests are not accepted.
 
+## Disclaimer
+
+> [!IMPORTANT]
+> **Provided as is, without warranty of any kind.** You use it at your own risk. To the extent permitted by law, the author is not liable for any damage or loss of data.
+>
+> **The only official downloads are the [releases of this repository](https://github.com/MrAurevo/Slagbin-Linux/releases).** The author is not responsible for copies, modified versions or downloads offered anywhere else.
+
 ## License
 
 GPL-3.0-or-later, see [LICENSE](LICENSE) ([French summary](LICENSE.fr.md), [NOTICE](NOTICE)).
 Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); names and icon: [TRADEMARK.md](TRADEMARK.md).
-
-Provided as is, without warranty of any kind.
 
 ---
 
