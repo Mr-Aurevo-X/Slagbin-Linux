@@ -17,3 +17,8 @@ def test_version_is_consistent() -> None:
     assert re.search(r'<release version="([^"]+)"', meta).group(1) == version
     assert (ROOT / "packaging/RELEASE_NOTES.md").read_text().splitlines()[0].endswith(" " + version)
     assert f"## {version} " in (ROOT / "CHANGELOG.md").read_text()
+
+
+def test_window_title_is_name_and_version() -> None:
+    src = (ROOT / "suite_common/window_base.py").read_text(encoding="utf-8")
+    assert 'title=f"{updater.app_display_name()} {updater.local_version()}"' in src

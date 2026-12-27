@@ -30,7 +30,10 @@ class BaseMainWindow(Adw.ApplicationWindow):
         nav_items: list[tuple[str, str]],
         page_factory: Callable[[str], Gtk.Widget],
     ) -> None:
-        super().__init__(application=application, title=updater.app_display_name())
+        super().__init__(
+            application=application,
+            title=f"{updater.app_display_name()} {updater.local_version()}",
+        )
         self.add_css_class("uni-window")
         self.set_default_size(960, 640)
         self._settings = app_settings.load_settings()

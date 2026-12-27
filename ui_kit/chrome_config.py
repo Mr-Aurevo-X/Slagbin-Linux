@@ -13,8 +13,8 @@ DONATE_URLS = {
 }
 
 DONATE_MESSAGE = {
-    "fr": "Apps Mr-Aurevo-X gratuites. Soutien optionnel : Discord ou crypto (onglet Soutien).",
-    "en": "Mr-Aurevo-X apps are free. Optional support: Discord or crypto (Support tab).",
+    "fr": "Apps Mr-Aurevo gratuites. Soutien optionnel : Discord ou crypto (onglet Soutien).",
+    "en": "Mr-Aurevo apps are free. Optional support: Discord or crypto (Support tab).",
 }
 
 _KIT_ROOT = Path(__file__).resolve().parent
