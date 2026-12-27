@@ -27,6 +27,19 @@ _STRINGS: dict[str, dict[str, str]] = {
     },
     "update_title": {"fr": "Mises à jour", "en": "Updates"},
     "ok": {"fr": "OK", "en": "OK"},
+    "steam_missing": {"fr": "Steam introuvable.", "en": "Steam not found."},
+    "steam_checked": {
+        "fr": "Dossiers vérifiés : ~/.local/share/Steam, ~/.steam/steam, Steam en Flatpak.",
+        "en": "Checked: ~/.local/share/Steam, ~/.steam/steam, Flatpak Steam.",
+    },
+    "steam_root": {"fr": "Dossier Steam : {path}", "en": "Steam root: {path}"},
+    "steam_games": {"fr": "Jeux listés : {count}", "en": "Games listed: {count}"},
+    "steam_libraries": {"fr": "Bibliothèques accessibles : {count}", "en": "Libraries accessible: {count}"},
+    "steam_unavailable": {"fr": "indisponible", "en": "unavailable"},
+    "steam_mount_tip": {
+        "fr": "Astuce : monte les disques amovibles (/run/media, /mnt) avant de scanner.",
+        "en": "Tip: mount removable drives (/run/media, /mnt) before scanning.",
+    },
 }
 
 

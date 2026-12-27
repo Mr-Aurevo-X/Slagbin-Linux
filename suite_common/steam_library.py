@@ -8,6 +8,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from suite_common.i18n_base import t
+
 # Non-Steam shortcuts (Heroic, Lutris, emulators…) get 32-bit AppIDs with the high bit set.
 NON_STEAM_APPID_MIN = 2**31
 
@@ -29,23 +31,18 @@ class SteamDiscovery:
 
     def summary_lines(self) -> list[str]:
         if self.root is None:
-            return [
-                "Steam not found.",
-                "Checked: ~/.local/share/Steam, ~/.steam/steam, Flatpak Steam.",
-            ]
-        lines = [f"Steam root: {self.root}"]
-        lines.append(f"Games listed: {self.game_count}")
-        lines.append(f"Libraries accessible: {len(self.accessible_libraries)}")
+            return [t("steam_missing"), t("steam_checked")]
+        lines = [t("steam_root", path=self.root)]
+        lines.append(t("steam_games", count=self.game_count))
+        lines.append(t("steam_libraries", count=len(self.accessible_libraries)))
         configured = set(self.configured_libraries)
         accessible = set(self.accessible_libraries)
         for path in self.configured_libraries:
-            marker = "OK" if path in accessible else "unavailable"
+            marker = "OK" if path in accessible else t("steam_unavailable")
             lines.append(f"  [{marker}] {path}")
         missing = configured - accessible
         if missing:
-            lines.append(
-                "Tip: mount removable drives (/run/media, /mnt) before scanning."
-            )
+            lines.append(t("steam_mount_tip"))
         return lines
 
 
