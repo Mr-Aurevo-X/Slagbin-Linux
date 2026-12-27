@@ -1,5 +1,9 @@
 # Changelog — Slagbin
 
+## Unreleased
+
+- Settings: changing page or language no longer overwrites what a page has just saved.
+
 ## 1.2.1 — 2026-12-13
 
 - Steam folders (`~/.local/share/Steam`, `~/.steam`, Flatpak Steam data) and removable drives under `/run/media` are now writable from the Flatpak, so deleting a shader cache or an orphan Proton prefix works there (it failed before with a read-only error). Each deletion still asks for confirmation.

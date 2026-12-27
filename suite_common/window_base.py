@@ -98,8 +98,7 @@ class BaseMainWindow(Adw.ApplicationWindow):
         if isinstance(self._nav, SimpleNav):
             self._nav.select(key)
         if persist:
-            self._settings["last_page"] = key
-            app_settings.save_settings(self._settings)
+            self._persist(last_page=key)
 
     def show_page(self, key: str) -> None:
         self._show_page(key)
@@ -141,9 +140,7 @@ class BaseMainWindow(Adw.ApplicationWindow):
 
     def _apply_language(self, lang: str) -> None:
         i18n.set_language(lang)
-        self._settings["language"] = lang
-        self._settings["language_chosen"] = True
-        app_settings.save_settings(self._settings)
+        self._persist(language=lang, language_chosen=True)
         self._page_titles = self._build_page_titles()
         if isinstance(self._nav, SimpleNav):
             self._nav.update_labels(self._page_titles)
@@ -153,7 +150,12 @@ class BaseMainWindow(Adw.ApplicationWindow):
         self._reload_pages(current)
 
     def _save_prefs(self, snapshot: dict[str, Any]) -> None:
-        self._settings.update(snapshot)
+        self._persist(**{key: value for key, value in snapshot.items() if self._settings.get(key) != value})
+
+    def _persist(self, **changes: Any) -> None:
+        """Save only these keys: pages write their own settings to the same file."""
+        self._settings.update(app_settings.load_settings())
+        self._settings.update(changes)
         app_settings.save_settings(self._settings)
 
     def _auto_update_enabled(self) -> bool:
