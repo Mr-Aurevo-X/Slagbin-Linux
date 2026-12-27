@@ -9,6 +9,7 @@ import pytest
 from suite_common import updater
 
 ASSET = "io.github.mraurevox.forge.flatpak"
+REPO = "Mr-Aurevo-X/Forge-Linux"
 
 
 def _cfg(tmp_path: Path, version: str = "1.1.1") -> updater.ReleaseConfig:
@@ -20,14 +21,15 @@ def _cfg(tmp_path: Path, version: str = "1.1.1") -> updater.ReleaseConfig:
         asset_name=ASSET,
         version_file=vfile,
         installed_version_path=tmp_path / "missing",
+        release_repo=REPO,
     )
 
 
 def _release(tag: str, asset: str = ASSET, **extra: object) -> dict:
     return {
         "tag_name": tag,
-        "html_url": f"https://github.com/x/y/releases/{tag}",
-        "assets": [{"name": asset, "browser_download_url": f"https://github.com/x/y/releases/download/{tag}/{asset}"}],
+        "html_url": f"https://github.com/{REPO}/releases/tag/{tag}",
+        "assets": [{"name": asset, "browser_download_url": f"https://github.com/{REPO}/releases/download/{tag}/{asset}"}],
         **extra,
     }
 
@@ -44,7 +46,7 @@ def test_picks_newest_release_carrying_this_apps_asset() -> None:
         _release("forge-v2.0.0", prerelease=True),
         _release("forge-v3.0.0", draft=True),
     ]
-    info = updater.parse_latest_release(data, ASSET)
+    info = updater.parse_latest_release(data, ASSET, REPO)
     assert info is not None
     assert info["version"] == "1.10.0" and info["tag"] == "forge-v1.10.0"
 
@@ -52,7 +54,7 @@ def test_picks_newest_release_carrying_this_apps_asset() -> None:
 def test_ignores_non_github_download_urls() -> None:
     rel = _release("forge-v9.0.0")
     rel["assets"][0]["browser_download_url"] = "http://evil.example/forge.flatpak"
-    assert updater.parse_latest_release([rel], ASSET) is None
+    assert updater.parse_latest_release([rel], ASSET, REPO) is None
 
 
 def test_update_only_when_remote_is_newer(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

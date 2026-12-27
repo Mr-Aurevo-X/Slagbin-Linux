@@ -22,7 +22,14 @@ from pathlib import Path
 _TRANSIENT_HTTP = frozenset({502, 503, 504})
 RELEASE_REPO = "Mr-Aurevo-X/linux-flatpak-releases"
 HTTP_TIMEOUT = 8.0
-_TAG_VERSION = re.compile(r"v?(\d+(?:\.\d+){0,2})$")
+# The repositories move from the first owner to the second; GitHub redirects the old address.
+RELEASE_OWNERS = ("Mr-Aurevo-X", "MrAurevo")
+# Plain characters only: the tag and the link end up in the commands the user copies.
+_TAG_VERSION = re.compile(r"[A-Za-z0-9._-]*?v?([0-9]+(?:\.[0-9]+){0,2})")
+_RELEASE_LINK = re.compile(
+    r"https://github\.com/([A-Za-z0-9-]+)/([A-Za-z0-9._-]+)/releases/"
+    r"(?:tag/[A-Za-z0-9._-]+|download/[A-Za-z0-9._-]+/([A-Za-z0-9._-]+))"
+)
 
 
 @dataclass(frozen=True)
@@ -74,12 +81,25 @@ def _http_json(url: str, user_agent: str, timeout: float = HTTP_TIMEOUT) -> obje
 
 
 def _tag_version(tag: str) -> str | None:
-    match = _TAG_VERSION.search(tag.strip())
+    match = _TAG_VERSION.fullmatch(tag)
     return match.group(1) if match else None
 
 
-def parse_latest_release(data: object, asset_name: str) -> dict | None:
-    """Pick the newest non-draft, non-prerelease release that ships `asset_name`."""
+def _is_release_link(url: str, release_repo: str, asset_name: str | None = None) -> bool:
+    """True for a release page (or the download of `asset_name`) of this repository, under either owner."""
+    match = _RELEASE_LINK.fullmatch(url)
+    if match is None:
+        return False
+    owner, name, asset = match.groups()
+    return (
+        owner.lower() in {known.lower() for known in RELEASE_OWNERS}
+        and name == release_repo.rpartition("/")[2]
+        and asset == asset_name
+    )
+
+
+def parse_latest_release(data: object, asset_name: str, release_repo: str) -> dict | None:
+    """Pick the newest non-draft, non-prerelease release of `release_repo` that ships `asset_name`."""
     releases = data if isinstance(data, list) else [data] if isinstance(data, dict) else []
     best: dict | None = None
     for release in releases:
@@ -94,14 +114,15 @@ def parse_latest_release(data: object, asset_name: str) -> dict | None:
             if isinstance(asset, dict) and asset.get("name") == asset_name:
                 url = str(asset.get("browser_download_url") or "")
                 break
-        if not url.startswith("https://github.com/"):
+        if not _is_release_link(url, release_repo, asset_name):
             continue
+        page = str(release.get("html_url") or "")
         if best is None or _semver_gt(version, best["version"]):
             best = {
                 "version": version,
                 "tag": tag_raw,
                 "flatpak_url": url,
-                "html_url": str(release.get("html_url") or ""),
+                "html_url": page if _is_release_link(page, release_repo) else "",
             }
     return best
 
@@ -120,7 +141,7 @@ def fetch_latest(cfg: ReleaseConfig, *, raise_on_error: bool = False) -> dict | 
         if raise_on_error:
             raise RuntimeError(f"GitHub release check failed: {exc}") from exc
         return None
-    return parse_latest_release(data, cfg.asset_name)
+    return parse_latest_release(data, cfg.asset_name, cfg.release_repo)
 
 
 def check_for_update(cfg: ReleaseConfig, *, raise_on_error: bool = False) -> dict | None:

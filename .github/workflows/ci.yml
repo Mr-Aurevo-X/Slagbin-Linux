@@ -1,0 +1,59 @@
+# Copyright (C) 2026 Mr-Aurevo-X
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Linux CI: tests on Ubuntu's own Python and GTK 4 (setup-python would not see GTK),
+# shell script syntax, and the Flatpak .desktop / metainfo files. The Flatpak itself is
+# built locally (packaging/build-flatpak.sh): nothing is built or published from here.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A new commit cancels the run still going on the same branch.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Read-only token: no job here writes to the repository.
+permissions:
+  contents: read
+
+# Explicit bash adds pipefail: a failing test must not be hidden by a pipe.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: System packages (GTK 4, test tools, Flatpak file validators)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            python3-gi python3-pytest gir1.2-gtk-4.0 gir1.2-adw-1 \
+            xvfb xauth desktop-file-utils appstream
+      - name: Shell scripts
+        run: |
+          git ls-files -z '*.sh' 'packaging/flatpak/*.in' 'suite_common/packaging/*.in' |
+            xargs -0 -n1 bash -n
+      - name: Flatpak files
+        run: |
+          desktop-file-validate packaging/flatpak/*.desktop
+          appstreamcli validate --no-net packaging/flatpak/*.metainfo.xml
+      - name: Tests
+        run: |
+          python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1"); from gi.repository import Adw, Gtk'
+          xvfb-run -a ./scripts/run-tests.sh | tee "$RUNNER_TEMP/tests.log"
+          # Everything needed is installed above, so a skipped test is a mistake.
+          if grep -q ' skipped' "$RUNNER_TEMP/tests.log"; then
+            echo "Some tests were skipped." >&2
+            exit 1
+          fi
