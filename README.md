@@ -8,6 +8,10 @@ Free space by cleaning Steam shader caches and leftover Proton prefixes.
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Linux (Flatpak)](https://img.shields.io/badge/platform-Linux%20%7C%20Flatpak-informational?style=flat-square)
 
+![Slagbin: main window](docs/screenshots/slagbin.png)
+
+*Main window. Example screenshot: all the data shown is made up, nothing in it is real.*
+
 ## Features
 
 - Finds shader caches (`shadercache/<AppID>`) and Proton prefixes (`compatdata/<AppID>`) in every Steam library.
